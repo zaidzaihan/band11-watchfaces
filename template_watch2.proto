@@ -1,0 +1,679 @@
+// A very simple protocol definition, consisting of only
+// one message.
+
+syntax = "proto2";
+//import "nanopb.proto";
+
+message TemplateWatch2 {
+    enum AmbientMode {
+        NORMAL_ONLY = 0;
+        AMBIENT_ONLY = 1;
+        AMBIENT_NORMAL = 2;
+    }
+
+    enum ElementLabel {
+        ELEMENT_LABEL_BACKGROUND = 0;
+        ELEMENT_LABEL_TIME = 1;
+        ELEMENT_LABEL_DATE = 2;
+        ELEMENT_LABEL_WIDGET = 3;
+        ELEMENT_LABEL_COMPLICATION = 4;
+    }
+
+    enum LayerDrawType {
+        DRAW_TYPE_TEXT = 0;
+        DRAW_TYPE_SINGLE_RES = 1;
+        DRAW_TYPE_SELECTED_RES = 2;
+        DRAW_TYPE_COMBINED_RES = 3;
+        DRAW_TYPE_RANDOM_RES = 4;
+        DRAW_TYPE_HAND_RES = 5;
+        DRAW_TYPE_LINE_RES = 6;
+        DRAW_TYPE_ARC_RES = 7;
+        DRAW_TYPE_ALBUM_DATE_TEXT = 8;
+        DRAW_TYPE_ALBUM_TIME_RES = 9;
+        DRAW_TYPE_TEXTTWOWILD = 10;
+        DRAW_TYPE_ORDERED_RES = 11;
+        DRAW_TYPE_SELECTED_ORDERED_RES = 12;
+        DRAW_TYPE_ARC_TEXT = 13;
+        DRAW_TYPE_ALBUM_DATA = 14;
+        DRAW_TYPE_SELECT_HAND_RES = 15;
+        DRAW_TYPE_LINE_LAYER = 16;
+        DRAW_TYPE_ARC_LAYER = 17;
+        DRAW_TYPE_COMBINED_ARC_RES = 18;
+        DRAW_TYPE_KALEIDOSCOPE_RES = 19;
+        DRAW_TYPE_RECT_POLYLINE_GRAPH = 20;
+        DRAW_TYPE_RECT_PILLAR_GRAPH = 21;
+        DRAW_TYPE_IMAGE_PILLAR_GRAPH = 22;
+        DRAW_TYPE_SELECTED_LAYER = 25;
+    }
+
+    enum AlignType {
+        LEFT = 0;
+        CENTER = 1;
+        RIGHT = 2;
+    }
+
+    enum TextOrientation {
+        INWARD = 0;
+        OUTWARD = 1;
+    };
+
+    enum OrderedResMode {
+        ONCE = 0;
+        LOOP = 1;
+        REVERT = 2;
+    }
+
+    enum CapType {
+        NONE = 0;
+        ROUND = 1;
+    }
+
+    enum Direction {
+        LEFT_TO_RIGHT = 0;
+        RIGHT_TO_LEFT = 1;
+        TOP_TO_BOTTOM = 2;
+        BOTTOM_TO_TOP = 3;
+    }
+
+    enum KaleidoscopePattern {
+        RADIAL = 0;
+        HONEYCOMB = 1;
+    }
+
+    message Point {
+        required uint32 x = 1;
+        required uint32 y = 2;
+    }
+
+    message Rect {
+        required uint32 x = 1;
+        required uint32 y = 2;
+        required uint32 width = 3;
+        required uint32 height = 4;
+    }
+
+    message Color {
+        required uint32 red = 1;
+        required uint32 green = 2;
+        required uint32 blue = 3;
+        required uint32 alpha = 4;
+    }
+
+    enum RotateType {
+        FIXED = 1;
+        MAGNETIC_VARIANT = 2;
+    }
+
+    message RotateFixed {
+        required RotateType rotate_type = 1;
+        required int32 rotate_fixed_degree = 2;
+        optional Point rotate_center_point = 3;
+        optional Point rotate_center_point_relative = 4;
+    }
+
+    message RotateMagneticVariant {
+        required RotateType rotate_type = 1;
+        required float viewport_z_axis = 2;
+    }
+
+    message Text {
+        required Rect text_rect = 1;
+        required Color text_color = 2;
+        required uint32 font_type = 3;
+        required AlignType align_type = 4;
+        required uint32 value_type = 5;
+        optional Rect text_rect_relative = 6;
+        optional AmbientMode ambient_mode = 7;
+        optional int64 language = 8;
+        optional uint32 baseline_calibrated = 9;
+        optional RotateFixed rotate_fixed = 10;
+        optional RotateMagneticVariant rotate_magnetic_variant = 11;
+        optional int64 language2 = 12;
+    }
+
+    message SingleRes {
+        required string res_name = 1[(nanopb).max_size = 5];
+        required Point res_position = 2;
+        optional int64 language = 3;
+        optional Point res_position_relative = 4;
+        optional AmbientMode ambient_mode = 5;
+        optional uint32 value_type = 6;
+        optional RotateMagneticVariant rotate_magnetic_variant = 7;
+        optional int64 language2 = 8;
+    }
+
+    message OrderedRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 48];
+        required Point res_position = 2;
+        required uint32 res_interval = 3;
+        required uint32 value_type = 4;
+        required OrderedResMode res_mode = 5;
+        required bool click_start = 6;
+        required bool minute_change_start = 7;
+        required uint32 start_delay = 8;
+        optional AmbientMode ambient_mode = 9;
+        optional bool res_rotate = 10;
+        repeated string res_name1 = 11[(nanopb).max_size = 5, (nanopb).max_count = 48];
+        repeated string res_name2 = 12[(nanopb).max_size = 5, (nanopb).max_count = 48];
+        optional uint32 version = 13;
+    }
+
+    message SelectedOrderedRes {
+        repeated string res_name_0 = 1[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_1 = 2[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_2 = 3[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_3 = 4[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_4 = 5[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_5 = 6[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_6 = 7[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_7 = 8[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_8 = 9[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        repeated string res_name_9 = 10[(nanopb).max_size = 5, (nanopb).max_count = 5];
+        required Point res_position = 11;
+        required uint32 res_interval = 12;
+        required uint32 value_type = 13;
+        required OrderedResMode res_mode = 14;
+        required bool click_start = 15;
+        required bool minute_change_start = 16;
+        required uint32 start_delay = 17;
+        optional AmbientMode ambient_mode = 18;
+        optional bool res_rotate = 19;
+        optional uint32 version = 20;
+    }
+
+    message SelectedRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 32];
+        required Point res_position = 2;
+        required uint32 value_type = 3;
+        optional int64 language = 4;
+        optional Point res_position_relative = 5;
+        optional AmbientMode ambient_mode = 6;
+        optional RotateMagneticVariant rotate_magnetic_variant = 7;
+        optional int64 language2 = 8;
+    }
+
+    message RandomRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 10];
+        required Point res_position = 2;
+        optional int64 language = 3;
+        optional AmbientMode ambient_mode = 4;
+        optional int64 language2 = 5;
+    }
+
+    message CombinedRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 10];
+        repeated string res_default = 2[(nanopb).max_size = 5, (nanopb).max_count = 2];
+        required Point res_position = 3;
+        required AlignType align_type = 4;
+        required uint32 value_type = 5;
+        optional string res_sign = 6[(nanopb).max_size = 5];
+        optional int32 x_offset = 7;
+        optional int32 y_offset = 8;
+        optional int64 language = 9;
+        optional Point res_position_relative = 10;
+        optional bool float_data = 11;
+        optional string res_decimal_point = 12[(nanopb).max_size = 5];
+        optional AmbientMode ambient_mode = 13;
+        optional bool unit_icon = 16;
+        repeated string res_unit_icon = 17[(nanopb).max_size = 5, (nanopb).max_count = 2];
+        optional string res_icon = 18[(nanopb).max_size = 5];
+        optional bool icon = 19;
+        optional int64 language2 = 20;
+    }
+
+    message CombinedArcRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 10];
+        repeated string res_default = 2[(nanopb).max_size = 5, (nanopb).max_count = 2];
+        required AlignType align_type = 3;
+        required uint32 value_type = 4;
+        optional string res_sign = 5[(nanopb).max_size = 5];
+        required Point rotate_point_hand = 6;
+        required uint32 radius = 7;
+        required int32 rotate_start_angel = 8;
+        required int32 rotate_end_angel = 9;
+        required int32 rotate_space_angle = 10;
+        optional int64 language = 11;
+        optional Point center_position_relative = 12;
+        optional AmbientMode ambient_mode = 13;
+        optional bool unit_icon = 14;
+        repeated string res_unit_icon = 15[(nanopb).max_size = 5, (nanopb).max_count = 2];
+        optional string res_icon = 16[(nanopb).max_size = 5];
+        optional bool icon = 17;
+        optional int64 language2 = 18;
+    }
+
+    message HandRes {
+        required string res_name = 1[(nanopb).max_size = 5];
+        required Rect rotate_rect = 2;
+        required Point rotate_point_hand = 3;
+        required int32 rotate_start_angel = 4;
+        required int32 rotate_end_angel = 5;
+        required uint32 value_type = 6;
+        optional int64 language = 7;
+        optional Rect rotate_rect_relative = 8;
+        optional AmbientMode ambient_mode = 9;
+        optional string res_name_right = 10[(nanopb).max_size = 5];
+        optional RotateMagneticVariant rotate_magnetic_variant = 11;
+        optional int64 language2 = 12;
+    }
+
+    message SelectHandRes {
+        repeated string res_name = 1[(nanopb).max_size = 5, (nanopb).max_count = 32];
+        required Rect rotate_rect = 2;
+        required Point rotate_point_hand = 3;
+        required int32 rotate_start_angel = 4;
+        required int32 rotate_end_angel = 5;
+        required uint32 value_type = 6;
+        required uint32 select_value_type = 7;
+        optional int64 language = 8;
+        optional Rect rotate_rect_relative = 9;
+        optional AmbientMode ambient_mode = 10;
+        optional int64 language2 = 11;
+    }
+
+    message LineRes {
+        required string res_name = 1[(nanopb).max_size = 5];
+        required Rect rect = 2;
+        required uint32 value_type = 3;
+        optional int64 language = 4;
+        optional Rect rect_relative = 5;
+        optional AmbientMode ambient_mode = 6;
+        optional CapType cap_type = 7;
+        optional Direction direction = 8;
+        optional string res_secondary = 9[(nanopb).max_size = 5];
+        optional RotateMagneticVariant rotate_magnetic_variant = 10;
+        optional int64 language2 = 11;
+    }
+
+    message PolyLineGraph {
+        optional Rect rect = 1;
+        optional Rect rect_relative = 2;
+        required int32 polyline_width = 3;
+        required Color polyline_color = 4;
+        repeated Color area_color = 5[(nanopb).max_count = 2];
+        required int32 vertex_count = 6;
+        required int32 vertex_max_height = 7;
+        required int32 vertex_min_height = 8;
+        optional AmbientMode ambient_mode = 9;
+        required uint32 value_type = 10;
+    }
+
+    message RectPillarGraph {
+        optional Rect rect = 1;
+        optional Rect rect_relative = 2;
+        required Color pillar_color = 3;
+        required int32 pillar_width = 4;
+        required int32 pillar_count = 5;
+        required int32 pillar_max_height = 6;
+        required int32 pillar_min_height = 7;
+        optional int32 low_range_point = 8;
+        optional Color low_range_color = 9;
+        optional int32 height_range_point = 10;
+        optional Color height_range_color = 11;
+        optional AmbientMode ambient_mode = 12;
+        required uint32 value_type = 13;
+    }
+
+    message ImagePillarGraph {
+        optional Rect rect = 1;
+        optional Rect rect_relative = 2;
+        required string pillar_res = 3[(nanopb).max_size = 5];
+        required int32 pillar_width = 4;
+        required int32 pillar_count = 5;
+        required int32 pillar_max_height = 6;
+        required int32 pillar_min_height = 7;
+        optional int32 low_range_point = 8;
+        optional string low_range_res = 9[(nanopb).max_size = 5];
+        optional int32 height_range_point = 10;
+        optional string height_range_res = 11[(nanopb).max_size = 5];
+        optional AmbientMode ambient_mode = 12;
+        required uint32 value_type = 13;
+    }
+
+    message ArcRes {
+        required string res_name = 1[(nanopb).max_size = 5];
+        required Rect rect = 2;
+        required Point center_point = 3;
+        required uint32 radius = 4;
+        required uint32 line_width = 5;
+        required int32 start_angle = 6;
+        required int32 end_angle = 7;
+        required uint32 value_type = 8;
+        optional int64 language = 9;
+        optional Point center_point_relative = 10;
+        optional Rect rect_relative = 11;
+        optional AmbientMode ambient_mode = 12;
+        optional CapType cap_type = 13;
+        optional string res_secondary = 14[(nanopb).max_size = 5];
+        optional uint32 version = 15;
+        optional RotateMagneticVariant rotate_magnetic_variant = 16;
+        optional int64 language2 = 17;
+    }
+
+    message ArcText {
+        required Rect rect = 1;
+        required int32 start_angle = 2;
+        required int32 end_angle = 3;
+        required Color text_color = 4;
+        required uint32 font_type = 5;
+        required AlignType align_type = 6;
+        required uint32 x_offset = 7;
+        required TextOrientation text_orientation = 8;
+        required uint32 connect_type = 9;
+        required uint32 value_typeone = 10;
+        required uint32 value_typetwo = 11;
+        optional Rect rect_relative = 12;
+        optional AmbientMode ambient_mode = 13;
+        optional int64 language = 14;
+        optional RotateMagneticVariant rotate_magnetic_variant = 15;
+        optional int64 language2 = 16;
+    }
+
+    message ColorOption {
+        required uint32 index = 1;
+        required Color color = 2;
+    }
+
+    message RectOption {
+        required uint32 index = 1;
+        required Rect rect = 2;
+    }
+
+    message PointOption {
+        required uint32 index = 1;
+        required Point point = 2;
+    }
+
+    message ResTimeOption {
+        required uint32 index = 1;
+        repeated string res_name = 2[(nanopb).max_size = 5, (nanopb).max_count = 10];
+    }
+
+    message ResAmPmOption {
+        required uint32 index = 1;
+        repeated string res_name = 2[(nanopb).max_size = 5, (nanopb).max_count = 4];
+    }
+
+    message ResColonOption {
+        required uint32 index = 1;
+        required string res_name = 2[(nanopb).max_size = 5];
+    }
+
+    message ResIconOption {
+        required uint32 index = 1;
+        repeated string res_name = 2[(nanopb).max_size = 5, (nanopb).max_count = 5];
+    }
+
+    message AlbumDateText {
+        repeated RectOption text_rect_options = 1;
+        required uint32 text_rect_index = 2;
+        repeated ColorOption text_color_options = 3;
+        required uint32 text_color_index = 4;
+        required uint32 font_type = 5;
+        required AlignType align_type = 6;
+        required uint32 value_type = 7;
+    }
+
+    message AlbumTimeRes {
+        repeated ResTimeOption res_time_options = 1;
+        repeated ResAmPmOption res_ampm_options = 2;
+        repeated ResColonOption res_colon_options = 3;
+        required uint32 res_index = 4;
+        repeated PointOption res_position_options = 5;
+        required uint32 res_position_index = 6;
+        required AlignType align_type = 7;
+        required uint32 value_type = 8;
+    }
+
+    message AlbumData {
+        repeated RectOption data_rect_options = 1;
+        required uint32 data_rect_index = 2;
+        repeated ColorOption data_text_color_options = 3;
+        required uint32 data_text_color_index = 4;
+        required uint32 font_type = 5;
+        required AlignType align_type = 6;
+        repeated ResIconOption data_icon_options = 7;
+        repeated uint32 value_type_options = 8[(nanopb).max_count = 10];
+        required uint32 value_type_index = 9;
+    }
+
+    message TextTwoWild {
+        required Rect text_rect = 1;
+        required Color text_color = 2;
+        required uint32 font_type = 3;
+        required AlignType align_type = 4;
+        required uint32 connect_type = 5;
+        required uint32 value_typeone = 6;
+        required uint32 value_typetwo = 7;
+        optional Rect text_rect_relative = 8;
+        optional AmbientMode ambient_mode = 9;
+        optional uint32 baseline_calibrated = 10;
+        optional RotateFixed rotate_fixed = 11;
+        optional RotateMagneticVariant rotate_magnetic_variant = 12;
+	optional int64 language = 13;
+        optional int64 language2 = 14;
+    }
+
+    message Layer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        oneof option_res {
+            Text text = 3;
+            SingleRes single_res = 4;
+            SelectedRes selected_res = 5;
+            CombinedRes combined_res = 6;
+            RandomRes random_res = 7;
+            HandRes hand_res = 8;
+            LineRes line_res = 9;
+            ArcRes arc_res = 10;
+            TextTwoWild text_twowild = 11;
+            ArcText arc_text = 12;
+            CombinedArcRes combined_arc_res = 13;
+            KaleidoscopeRes kaleidoscope_res = 14;
+            PolyLineGraph polyline_graph = 15;
+            RectPillarGraph rect_pillar_graph = 16;
+            ImagePillarGraph image_pillar_graph = 17;
+        }
+
+    }
+
+    message LineLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        optional AlignType align_type = 3;
+        optional Rect rect = 4;
+        optional int32 offset = 5;
+        optional AmbientMode ambient_mode = 6;
+        optional int64 language = 7;
+        repeated Layer layers = 8;
+        optional Rect rect_relative = 9;
+        optional int64 language2 = 10;
+    }
+
+    message ArcLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        optional AlignType align_type = 3;
+        optional Rect rect = 4;
+        optional int32 start_angle = 5;
+        optional int32 end_angle = 6;
+        optional int32 offset = 7;
+        optional AmbientMode ambient_mode = 8;
+        optional int64 language = 9;
+        repeated Layer layers = 10;
+        optional Rect rect_relative = 11;
+        optional int64 language2 = 12;
+    }
+
+    message SelectedLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        required uint32 value_type = 3;
+        required int32 layer_count = 4;
+        optional AmbientMode ambient_mode = 5;
+        optional int64 language = 6;
+        repeated Layer layers = 7;
+        optional int64 language2 = 8;
+    }
+
+    message AlbumLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        optional RandomRes random_res = 3;
+        repeated AlbumDateText album_date_text = 4;
+        repeated AlbumTimeRes album_time_res = 5;
+        repeated AlbumData album_data = 6;
+    }
+
+    message AnimatedLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        required OrderedRes ordered_res = 3;
+        required SelectedOrderedRes selected_ordered_res = 4;
+    }
+
+    message SelectHandLayer {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        required SelectHandRes select_hand_res = 3;
+    }
+
+    message Option {
+        required uint32 index = 1;
+        repeated Layer layers = 2;
+        optional string res_preview = 3[(nanopb).max_size = 5];
+        optional string res_preview_border = 4[(nanopb).max_size = 5];
+        optional uint32 data_type = 5;
+        optional bool default_selected = 6;
+        repeated LineLayer linelayers = 7;
+        repeated ArcLayer arclayers = 8;
+        repeated AnimatedLayer animatedLayers = 9;
+        repeated SelectedLayer selected_layers = 10;
+    }
+
+    message ComplicationTemplate {
+        required uint32 index = 1;
+        required string template_type = 2[(nanopb).max_size = 20];
+        repeated Layer layers = 3;
+    }
+
+    message Container {
+        required uint32 index = 1;
+        required bool is_support_option = 2;
+        repeated uint32 available_option = 3[(nanopb).max_count = 20];
+        optional uint32 selected_option = 4;
+        optional Rect rect = 5;
+        repeated Layer layers = 6;
+        optional string res_preview = 7[(nanopb).max_size = 5];
+        optional uint32 data_type = 8;
+        optional bool is_support_selected = 9;
+        optional bool is_middle = 10;
+        optional bool is_need_customize = 11;
+        optional bool is_view_operation = 12;
+        repeated LineLayer linelayers = 13;
+        repeated ArcLayer arclayers = 14;
+        repeated SelectedLayer selected_layers = 15;
+        repeated SelectHandLayer selecthandlayers = 16;
+    }
+
+    message ComplicationContainer {
+        required uint32 index = 1;
+        required Rect rect = 2;
+        required string support_types = 3[(nanopb).max_size = 5];
+        optional bool is_support_option = 4;
+        optional bool is_support_click = 5;
+        optional string res_border = 6[(nanopb).max_size = 5];
+        optional string default_provider = 7[(nanopb).max_size = 128];
+        optional ComplicationTemplate complication_template= 8;
+    }
+
+    message Element {
+        required ElementLabel label = 1;
+        required bool is_support_option = 2;
+        optional uint32 selected_option = 3;
+        optional string res_preview = 4[(nanopb).max_size = 5];
+        repeated Layer layers = 5;
+        repeated AlbumLayer albumlayers = 6;
+        repeated Option options = 7;
+        repeated Container containers = 8;
+        repeated AnimatedLayer animatedlayers = 9;
+        repeated SelectHandLayer selecthandlayers = 10;
+        repeated ComplicationContainer complication_container = 11;
+        repeated LineLayer linelayers = 12;
+        repeated ArcLayer arclayers = 13;
+        repeated SelectedLayer selected_layers = 15;
+    }
+
+    message Style {
+        required uint32 index = 1 [default = 0xFFFFFFFF];
+        optional string background_available_option = 2[(nanopb).max_size = 20];
+        optional uint32 background_selected_option = 3 [default = 0xFFFFFFFF];
+        optional string time_available_option = 4[(nanopb).max_size = 20];
+        optional uint32 time_selected_option = 5 [default = 0xFFFFFFFF];
+        optional string date_available_option = 6[(nanopb).max_size = 20];
+        optional uint32 date_selected_option = 7 [default = 0xFFFFFFFF];
+        optional string widget_available_containers = 8[(nanopb).max_size = 20];
+        optional string container_selected_options = 9[(nanopb).max_size = 20];
+    }
+
+    message Styles {
+        required uint32 selected_style = 1;
+        required uint32 style_count = 2;
+        repeated Style style = 3;
+    }
+
+    message KaleidoscopeRes {
+        required uint32 index = 1;
+        required LayerDrawType draw_type = 2;
+        required string res_name = 3[(nanopb).max_size = 5];
+        required Rect res_rect = 4;
+        required Rect res_rect_relative = 5;
+        required KaleidoscopePattern kaleidoscope_pattern = 6;
+        required bool is_support_crown = 7;
+        optional int64 language = 8;
+        required uint32 value_type = 9;
+        optional int64 language2 = 10;
+    }
+
+    message WidgetContainer {
+        required uint32 index = 1;
+        required string container_coloring_layers = 2[(nanopb).max_size = 20];
+        optional string container_preview = 3[(nanopb).max_size = 5];
+    }
+
+    message WidgetOption {
+        required uint32 index = 1;
+        required string option_coloring_layers = 2[(nanopb).max_size = 20];
+        required string option_preview = 3[(nanopb).max_size = 5];
+    }
+
+    message ColorStyle {
+        required uint32 index = 1 [default = 0xFFFFFFFF];
+        optional Color color_value = 2;
+        optional uint32 background_selected_option = 3 [default = 0xFFFFFFFF];
+        optional string background_coloring_layers = 4[(nanopb).max_size = 20];
+        required string background_preview = 5[(nanopb).max_size = 5];
+        optional uint32 time_selected_option = 6 [default = 0xFFFFFFFF];
+        optional string time_coloring_layers = 7[(nanopb).max_size = 20];
+        optional string time_preview = 8[(nanopb).max_size = 5];
+        optional uint32 date_selected_option = 9 [default = 0xFFFFFFFF];
+        optional string date_coloring_layers = 10[(nanopb).max_size = 20];
+        optional string date_preview = 11[(nanopb).max_size = 5];
+        repeated WidgetContainer widget_container = 12;
+        repeated WidgetOption widget_option = 13;
+    }
+
+    message Colors {
+        required uint32 selected_color = 1;
+        required uint32 color_count = 2;
+        repeated ColorStyle color = 3;
+    }
+
+    repeated Element elements = 1;
+    required string title_en = 2[(nanopb).max_size = 20];
+    required string title_cn = 3[(nanopb).max_size = 20];
+    optional string screen_size = 4[(nanopb).max_size = 10];
+    optional Styles styles = 5;
+    optional Colors colors = 6;
+}
+
